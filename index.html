@@ -244,7 +244,7 @@ function go(){
   msg=`Meu IPVA 2027 ${E.em} deve ficar em ${b0(fim)}`+(q0.ok?'':', a confirmar na Sefaz')+(m?`, à vista até ${dt(m.d)}${uf=='PE'?' (data provisória)':''}`:'')+'. Simulei no Carango.'}
  $('big').textContent=b0(fim);const ab=[...$('ls').querySelectorAll('details')].some(d=>d.open);$('av').innerHTML=av;$('ls').innerHTML=ls;if(ab)$('ls').querySelectorAll('details').forEach(d=>d.open=true);
  if(CFG.demo)msg='[Demonstração] '+msg;const full=msg+(LINK?' Simule o seu: '+LINK:' Veja carros em carango.com.br');$('zap').href='https://wa.me/?text='+encodeURIComponent(full);$('cp').dataset.t=full;
- medir('SimuladorIPVA_Resultado',uf);mini(b0(fim),$('ti').textContent)}
+ medir('SimuladorIPVA_Resultado',uf);medir('SimuladorIPVA_'+uf,uf);mini(b0(fim),$('ti').textContent)}
 let perto=false;function mini(v,x){$('b2').textContent=v;$('b1').textContent=x||'';$('bar').classList.toggle('on',!!v&&!perto)}
 const io=new IntersectionObserver(e=>{perto=e[0].isIntersecting||e[0].boundingClientRect.top<0;$('bar').classList.toggle('on',!!$('b2').textContent&&!perto)},{threshold:.35});io.observe($('res'));
 
